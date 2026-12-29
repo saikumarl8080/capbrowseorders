@@ -97,6 +97,35 @@ sap.ui.define([
 			} else { // delivery is in time
 				return "Success";
 			}
+		},
+
+		/**
+		 * Provides a semantic state for the ordered quantity
+		 *
+		 * @public
+		 * @param {number} iQuantity product quantity
+		 * @returns {string} semantic state of the quantity
+		 */
+		quantityState: function (iQuantity) {
+			if (!iQuantity) {
+				return "None";
+			}
+			return iQuantity >= 50 ? "Success" : "Warning";
+		},
+
+		/**
+		 * Builds a readable label for an order
+		 *
+		 * @public
+		 * @param {string} sOrderId identifier of the order
+		 * @param {string} sCustomerName name of the customer
+		 * @returns {string} label combining order id and customer name
+		 */
+		orderLabel: function (sOrderId, sCustomerName) {
+			if (!sOrderId) {
+				return "";
+			}
+			return sCustomerName ? sOrderId + " - " + sCustomerName : sOrderId;
 		}
 	};
 });
