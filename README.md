@@ -32,4 +32,16 @@ Master-detail app for browsing orders.
 
 1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
 
+### Formatters
+
+The app uses a small set of formatters in `webapp/model/formatter.js` to prepare
+values for display:
+
+-   `currencyValue` - rounds a currency amount to two digits.
+-   `calculateItemTotal` - multiplies quantity by price and formats the result.
+-   `deliveryText` / `deliveryState` - derive the delivery status and its semantic
+    colour from the required and shipped dates.
+-   `quantityState` - marks an ordered quantity below 50 as `Warning`.
+-   `orderLabel` - combines the order id and customer name into a single label.
+
 
